@@ -1,6 +1,6 @@
 # Crimson API
 
-Laravel 12 REST API powering the Crimson+ streaming app. Proxies and caches TMDB data, and handles all custom user features (auth, watchlist, ratings, and more).
+Laravel 13 REST API powering the Crimson+ streaming app. Proxies and caches TMDB data, and handles all custom user features (auth, watchlist, custom lists, personal media library, and more).
 
 The frontend counterpart lives at [`crimson-frontend`](https://github.com/DanielHdez22/crimson-frontend).
 
@@ -8,9 +8,10 @@ The frontend counterpart lives at [`crimson-frontend`](https://github.com/Daniel
 
 ## Stack
 
-- **Laravel 12** — PHP 8.3
+- **Laravel 13** — PHP 8.3
 - **MySQL 8** — database `crimson`
 - **Laravel Sanctum** — token-based auth
+- **Filament** — admin panel
 - **Laravel Sail** — Docker environment
 - **Laravel Pint** — code style
 
@@ -47,13 +48,20 @@ php artisan key:generate
 
 ## API
 
-All endpoints are prefixed with `/api/v1/`.
-
 | Group | Auth | Description |
 |---|---|---|
-| `/api/v1/tmdb/*` | No | TMDB proxy (trending, movies, series, search) |
-| `/api/v1/auth/*` | No | Login, register, logout |
-| `/api/v1/user/*` | Sanctum | Watchlist, ratings, profile |
+| `/movies/*` | No | TMDB proxy — trending, popular, genres, detail |
+| `/series/*` | No | TMDB proxy — trending, popular, genres, detail |
+| `/trending/*` | No | Day/week trending for movies and series |
+| `/search/*` | No | Search across movies, series, and people |
+| `/person/*` | No | Actor/director/crew details |
+| `/backdrops` | No | Cached backdrop collection for the hero carousel |
+| `/user/*` | Sanctum | Profile management |
+| `/settings/*` | Sanctum + active profile | User settings |
+| `/system-settings/*` | Sanctum | Admin-managed global settings |
+| `/watchlist/*` | Sanctum + active profile | Add, remove, update watchlist status |
+| `/custom-lists/*` | Sanctum + active profile | Create, edit, and manage custom lists |
+| `/library/*` | Sanctum | Personal media library — items, streaming, progress tracking |
 
 ## Commands
 
