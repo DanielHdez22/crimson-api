@@ -1,0 +1,15 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "array_indentation": true,
+        "binary_operator_spaces": {
+            "operators": {
+                "=>": "align_single_space_minimal"
+            }
+        },
+        "concat_space": {
+            "spacing": "one"
+        },
+        "single_line_empty_body": true
+    }
+}

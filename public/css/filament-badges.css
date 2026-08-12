@@ -1,0 +1,5 @@
+/* Filament's default badge background sits at 10% opacity in dark mode, which reads as
+   "barely there". Bump it to a proper soft-badge fill while leaving text/border untouched. */
+.fi-badge.fi-color:where(.dark, .dark *) {
+    background-color: color-mix(in oklab, var(--color-400) 25%, transparent);
+}
